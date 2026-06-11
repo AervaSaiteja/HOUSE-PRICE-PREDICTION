@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI House Price Prediction</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:450px;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    margin-bottom:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:48%;
+    padding:12px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.predict{
+    background:green;
+}
+
+.reset{
+    background:red;
+}
+
+.result{
+    margin-top:20px;
+    text-align:center;
+    background:#eef7ff;
+    padding:15px;
+    border-radius:10px;
+}
+
+.banner{
+    text-align:center;
+    font-size:50px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="banner">🏠</div>
+
+<h1>AI House Price Predictor</h1>
+
+<select id="property">
+    <option>Apartment</option>
+    <option>Villa</option>
+    <option>Independent House</option>
+</select>
+
+<input type="text" id="location" placeholder="Location">
+
+<input type="number" id="area" placeholder="Area (sq.ft)">
+
+<input type="number" id="bedrooms" placeholder="Bedrooms">
+
+<input type="number" id="bathrooms" placeholder="Bathrooms">
+
+<input type="number" id="parking" placeholder="Parking Spaces">
+
+<input type="number" id="age" placeholder="House Age (Years)">
+
+<div style="display:flex;justify-content:space-between;">
+<button class="predict" onclick="predictPrice()">Predict</button>
+<button class="reset" onclick="resetForm()">Reset</button>
+</div>
+
+<div class="result">
+<h2 id="price">Estimated Price</h2>
+<p id="range"></p>
+</div>
+
+</div>
+
+<script>
+
+function predictPrice(){
+
+let area = Number(document.getElementById("area").value);
+let bedrooms = Number(document.getElementById("bedrooms").value);
+let bathrooms = Number(document.getElementById("bathrooms").value);
+let parking = Number(document.getElementById("parking").value);
+let age = Number(document.getElementById("age").value);
+
+let price =
+(area * 5000) +
+(bedrooms * 200000) +
+(bathrooms * 100000) +
+(parking * 50000) -
+(age * 10000);
+
+let minPrice = price - 200000;
+let maxPrice = price + 200000;
+
+document.getElementById("price").innerHTML =
+"₹ " + price.toLocaleString();
+
+document.getElementById("range").innerHTML =
+"Price Range: ₹ " +
+minPrice.toLocaleString() +
+" - ₹ " +
+maxPrice.toLocaleString();
+
+}
+
+function resetForm(){
+
+document.getElementById("location").value="";
+document.getElementById("area").value="";
+document.getElementById("bedrooms").value="";
+document.getElementById("bathrooms").value="";
+document.getElementById("parking").value="";
+document.getElementById("age").value="";
+
+document.getElementById("price").innerHTML =
+"Estimated Price";
+
+document.getElementById("range").innerHTML = "";
+
+}
+</script>
+
+</body>
+</html>
